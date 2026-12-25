@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hush
+Comment=A private vault for your private files
+Exec=hush
+Icon=hush
+Terminal=false
+Categories=Utility;

@@ -1,0 +1,38 @@
+[package]
+name = "hush"
+version = "0.1.0"
+edition = "2024"
+description = "A private vault for your private files"
+
+[dependencies]
+aead-stream = "0.6.0"
+anyhow = "1.0.105"
+async-channel = "2.5.0"
+argon2 = { version = "0.6.0", features = ["parallel", "zeroize"] }
+chacha20poly1305 = { version = "0.11.0", features = ["zeroize"] }
+dirs = "7.0.0"
+futures = "0.3.34"
+getrandom = "0.4.4"
+gpui-kit = "1.1.0"
+hayro = "0.10.0"
+image = { version = "0.25.10", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp"] }
+libc = "0.2.192"
+libmpv2-sys = "4.0.1"
+postcard = { version = "1.2.0", default-features = false, features = ["use-std"] }
+rustix = { version = "1.1.7", features = ["mm", "process"] }
+seccompiler = "0.5.0"
+serde = { version = "1.0.230", features = ["derive"] }
+sha2 = "0.11.3"
+tempfile = "3.27.0"
+walkdir = "3.1.1"
+zbus = "5.19.0"
+zeroize = "1.9.2"
+zeroizing-alloc = "0.1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true
